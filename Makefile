@@ -4,7 +4,10 @@ RESET			= \033[0m
 VOLUMES = srcs_adminer_volume srcs_db_volume srcs_redis_volume srcs_wp_volume
 IMAGES = nginx mariadb redis ftp adminer wordpress
 
-all: create_dirs up
+all: env create_dirs up
+
+env:
+	@test -f srcs/.env || (cp srcs/.env.example srcs/.env && echo "Created srcs/.env from srcs/.env.example - edit the passwords.")
 
 create_dirs:
 	@mkdir -p /home/$(USER)/data/mariadb
@@ -50,4 +53,4 @@ fclean: clean
 	done
 	@echo "${LIGTH_PURPLE}Done...${RESET}"
 
-.PHONY: all re up down create_dirs fclean clean
+.PHONY: all env re up down create_dirs fclean clean
